@@ -23,18 +23,15 @@ public class DeliveryRouteController {
     @Autowired
     private OrderServiceImpl orderService;
 
-    @GetMapping("/optimizeRoute")
-    public String getOptimalRoute() {
-        // Placeholder to trigger route optimization
-        // In real-world scenarios, input should be validated and possibly complex
-        return routeService.optimizeRoute(new ArrayList<>());
-    }
-
-    @PostMapping("/addOrder")
+    @PostMapping("/conformOrder")
     public ResponseEntity<?> addOrderDetails(@RequestBody AddOrderDetails request) {
         try {
+            boolean validate = request.isValid();
+            if (validate) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(HttpStatus.BAD_REQUEST.toString());
+            }
             Order orderDetails = orderService.addOrderDetails(request);
-            return ResponseEntity.status(HttpStatus.OK).body(Map.of("orderId", orderDetails.getId()));
+            return ResponseEntity.status(HttpStatus.OK).body(Map.of("orderId", orderDetails.getId(), "message","Order Approved Successfully"));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(HttpStatus.INTERNAL_SERVER_ERROR.toString());
         }

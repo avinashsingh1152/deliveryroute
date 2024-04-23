@@ -1,11 +1,12 @@
 package com.example.deliveryroute.util;
 
 import com.example.deliveryroute.model.Location;
+import com.example.deliveryroute.request.LocationDetails;
 
 public class Haversine {
     private static final double EARTH_RADIUS = 6371.01; // Kilometers
 
-    public static double calculateDistance(Location start, Location end) {
+    public static double calculateDistance(LocationDetails start, LocationDetails end) {
 
         double dLat = Math.toRadians(end.getLatitude() - start.getLatitude());
         double dLon = Math.toRadians(end.getLongitude() - start.getLongitude());
